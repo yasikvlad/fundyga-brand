@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUNDYGA — Brand Identity Art Concepts</title>
+<style>
+  :root {
+    --ink: #0a0e14;
+    --ink-2: #10151d;
+    --stone: #1a212b;
+    --line: #2a3441;
+    --text: #e8ecf1;
+    --text-2: #8a96a8;
+    --text-3: #5a6578;
+    --cyan: #4ad9ea;
+    --cyan-deep: #0891a8;
+    --cyan-soft: rgba(74, 217, 234, 0.08);
+    --paper: #f5f3ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  @media (max-width: 720px) { .container { padding: 0 24px; } }
+
+  /* Top nav / index */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 14, 20, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    padding: 14px 0;
+  }
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  nav .logo {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 15px;
+  }
+  nav .logo .dot { color: var(--cyan); }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 13px;
+  }
+  nav ul a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--cyan); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 120px 0 80px; border-bottom: 1px solid var(--line); }
+  .hero .kicker {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+  .hero h1 .accent { color: var(--cyan); }
+  .hero .lede {
+    font-size: 20px;
+    color: var(--text-2);
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+  .hero .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .hero .meta-item .label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+  .hero .meta-item .value {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Brief snapshot */
+  .brief { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  .brief h2, section h2.section-title {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+  .brief-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .brief-cell {
+    background: var(--ink-2);
+    padding: 28px 24px;
+  }
+  .brief-cell .tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .brief-cell p { font-size: 14px; color: var(--text-2); }
+  .brief-cell strong { color: var(--text); font-weight: 500; }
+
+  /* Concept blocks */
+  .concept {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .concept-header {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+    align-items: baseline;
+  }
+  @media (max-width: 720px) {
+    .concept-header { grid-template-columns: 1fr; gap: 16px; }
+  }
+  .concept-number {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+  .concept-name {
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .concept-manifesto {
+    font-size: 20px;
+    color: var(--text-2);
+    max-width: 720px;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* Logo preview stage */
+  .logo-stage {
+    background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 100px 40px;
+    text-align: center;
+    margin-bottom: 64px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-stage::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  /* Logo renditions */
+  .wordmark-monolith {
+    font-family: 'SF Pro Display', -apple-system, sans-serif;
+    font-size: clamp(56px, 10vw, 128px);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    color: var(--text);
+  }
+  .wordmark-monolith .t { color: var(--cyan); }
+
+  .wordmark-tide {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .wordmark-tide .word {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .wordmark-tide .horizon {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--cyan) 20%,
+      var(--cyan) 80%,
+      transparent 100%);
+  }
+
+  .wordmark-module {
+    font-family: 'SF Mono', 'JetBrains Mono', monospace;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .wordmark-module .block {
+    display: inline-block;
+    padding: 8px 12px;
+    background: var(--stone);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .wordmark-module .block.cyan {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .wordmark-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .wordmark-signal .pulse {
+    width: 14px;
+    height: 14px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 24px rgba(74, 217, 234, 0.6);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.65; }
+  }
+  .wordmark-signal .text {
+    font-family: -apple-system, 'SF Pro Display', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+
+  /* Attribute grid */
+  .attrs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .attr { border-top: 1px solid var(--line); padding-top: 20px; }
+  .attr .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 10px;
+  }
+  .attr .value { font-size: 15px; line-height: 1.55; color: var(--text); }
+  .attr .value em { color: var(--text-2); font-style: normal; }
+
+  /* Palette */
+  .palette {
+    display: flex;
+    gap: 0;
+    margin-top: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .swatch {
+    flex: 1;
+    padding: 14px 10px 12px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    font-family: 'SF Mono', monospace;
+    min-height: 56px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .swatch.light { color: #0a0e14; }
+  .swatch.dark { color: #ffffff; }
+
+  /* Touchpoints */
+  .touchpoints {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  @media (max-width: 720px) { .touchpoints { grid-template-columns: 1fr; } }
+  .touchpoint {
+    background: var(--ink-2);
+    padding: 32px 24px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .touchpoint .kind {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .touchpoint .desc { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+  .touchpoint .desc strong { color: var(--text); }
+
+  /* Risk block */
+  .risk {
+    background: transparent;
+    border-left: 2px solid var(--cyan);
+    padding: 16px 20px;
+    margin-top: 32px;
+  }
+  .risk .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .risk p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+  /* Recommendation */
+  .recommendation { padding: 120px 0; }
+  .rec-card {
+    background: linear-gradient(135deg, var(--ink-2) 0%, var(--stone) 100%);
+    border: 1px solid var(--line);
+    padding: 64px 48px;
+    border-radius: 4px;
+  }
+  .rec-card h3 {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .rec-card h3 .accent { color: var(--cyan); }
+  .rec-card p { color: var(--text-2); font-size: 16px; margin-bottom: 20px; }
+  .rec-picks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 720px) { .rec-picks { grid-template-columns: 1fr; } }
+  .pick {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 2px;
+  }
+  .pick .n {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .pick .name {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .pick .why { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+  /* Meta-prompts */
+  .prompts { padding: 120px 0; border-top: 1px solid var(--line); }
+  .prompt-block { margin-bottom: 48px; }
+  .prompt-block h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .prompt-block h3 .num { color: var(--cyan); margin-right: 10px; }
+  details {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+  summary {
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    user-select: none;
+  }
+  summary:hover { color: var(--cyan); }
+  pre {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: 'SF Mono', 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  /* Footer */
+  footer {
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-3);
+    font-size: 13px;
+  }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Fundyga<span class="dot">.</span> <span style="color: var(--text-3); font-weight: 400;">Art Concepts</span></div>
+    <ul>
+      <li><a href="#brief">Brief</a></li>
+      <li><a href="#c1">Monolith</a></li>
+      <li><a href="#c2">Tide</a></li>
+      <li><a href="#c3">Module</a></li>
+      <li><a href="#c4">Signal</a></li>
+      <li><a href="#rec">Recommendation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="kicker">Brand Identity · Art Concepts · Round 01</div>
+    <h1>Four directions<br>for <span class="accent">Fundyga.</span></h1>
+    <p class="lede">
+      A founder-name brand for premium prefab housing, built to travel from Ukraine into the European market.
+      Four philosophically distinct concepts — not four tints of the same idea.
+    </p>
+    <div class="meta">
+      <div class="meta-item">
+        <div class="label">Client</div>
+        <div class="value">Igor Fundyga — Founder</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Category</div>
+        <div class="value">Premium Prefab / Modular Homes</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Market</div>
+        <div class="value">Ukraine → European Export</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Aesthetic North Star</div>
+        <div class="value">Apple · Arc · Linear</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIEF SNAPSHOT -->
+<section class="brief" id="brief">
+  <div class="container">
+    <h2 class="section-title">Brief Snapshot</h2>
+    <div class="brief-grid">
+      <div class="brief-cell">
+        <div class="tag">Positioning</div>
+        <p><strong>Premium, aspirational.</strong> Quiet confidence over loud persuasion. Status through restraint.</p>
+      </div>
+      <div class="brief-cell">
+        <div class="tag">Emotional Lead</div>
+        <p><strong>Future & innovation.</strong> Engineering-first. A home shipped from a factory feels less like construction, more like a product.</p>
+      </div>
+      <div class="brief-cell">
+        <div class="tag">Naming</div>
+        <p><strong>Fundyga</strong> as personal brand — Dyson / Tesla lineage. Latent depth: <em>fund-</em> (foundation) + Bay of <em>Fundy</em> (world's highest tides).</p>
+      </div>
+      <div class="brief-cell">
+        <div class="tag">Emotional Anchor</div>
+        <p>Ocean as metaphor — movement, horizon, freedom. <strong>Cyan</strong> as signature accent, never dominant.</p>
+      </div>
+      <div class="brief-cell">
+        <div class="tag">Stop List</div>
+        <p>No house-triangle. No Scandi cliché (beige-white Airbnb-everywhere). No RU visual codes. No literal waves.</p>
+      </div>
+      <div class="brief-cell">
+        <div class="tag">Primary Surface</div>
+        <p><strong>Digital-first.</strong> Website, social, decks, motion. Must scale from 16px favicon to 20m façade signage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 1: MONOLITH -->
+<section class="concept" id="c1">
+  <div class="container">
+    <div class="concept-header">
+      <div class="concept-number">CONCEPT 01</div>
+      <div>
+        <h2 class="concept-name">Monolith.</h2>
+        <p class="concept-manifesto">"We don't decorate trust. We build it once, and stop talking."</p>
+      </div>
+    </div>
+
+    <div class="logo-stage" data-label="Primary Wordmark">
+      <div class="wordmark-monolith">Fundyga<span class="t">.</span></div>
+    </div>
+
+    <div class="attrs">
+      <div class="attr">
+        <div class="label">Big Idea</div>
+        <div class="value">Reduction as statement. A single wordmark with optically perfected proportions — the kind of logo that earns trust by refusing to perform. The <em>period</em> is the only gesture: a declarative full stop that says "this is final, engineered, complete."</div>
+      </div>
+      <div class="attr">
+        <div class="label">Visual Metaphor</div>
+        <div class="value">A finished sentence. A closed shipping container. The quiet of a room once the work is done.</div>
+      </div>
+      <div class="attr">
+        <div class="label">References</div>
+        <div class="value">Apple · Arc · Linear · Braun · Helvetica Forever · Bang & Olufsen wordmarks</div>
+      </div>
+      <div class="attr">
+        <div class="label">Logo Construction</div>
+        <div class="value">Custom geometric sans-serif based on a 12-unit grid. Lowercase. Tight but not compressed (-6% tracking). A single cyan terminal dot — the only color in the system.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Typography</div>
+        <div class="value"><strong>Primary</strong> — Custom wordmark (based on SF Pro Display / ABC Diatype).<br><strong>System</strong> — Inter / Söhne for UI and body.<br><strong>Editorial</strong> — Editorial New for long-form.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Palette</div>
+        <div class="value">Ink-dominant monochrome with cyan as a pixel-level whisper.
+          <div class="palette">
+            <div class="swatch dark" style="background: #0A0E14;">#0A0E14</div>
+            <div class="swatch dark" style="background: #1A212B;">#1A212B</div>
+            <div class="swatch light" style="background: #E8ECF1;">#E8ECF1</div>
+            <div class="swatch light" style="background: #F5F3EE;">#F5F3EE</div>
+            <div class="swatch dark" style="background: #4AD9EA;">#4AD9EA</div>
+          </div>
+        </div>
+      </div>
+      <div class="attr">
+        <div class="label">Graphic Language</div>
+        <div class="value">None. Typography <em>is</em> the graphic language. Generous whitespace. Hairline rules. Architectural photography, never illustrated.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Mood</div>
+        <div class="value"><strong>Quiet · Final · Inevitable</strong></div>
+      </div>
+    </div>
+
+    <div class="touchpoints">
+      <div class="touchpoint">
+        <div class="kind">Website Hero</div>
+        <div class="desc">Black canvas. Wordmark centered. Single line of type: <strong>"Homes, shipped."</strong> Nothing else until scroll.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Exterior Signage</div>
+        <div class="desc">Brushed stainless plate, laser-cut wordmark, 4mm depth. Mounted flush to wood siding. No illumination.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Delivery Document</div>
+        <div class="desc">Matte ivory folder, blind-debossed wordmark. Cyan-edged handover card inside. <strong>No other branding on exterior.</strong></div>
+      </div>
+    </div>
+
+    <div class="risk">
+      <div class="label">Risk & When Not to Use</div>
+      <p>At this level of reduction, the brand needs flawless execution everywhere — one sloppy photo or badly-kerned headline breaks the spell. Not for a company still figuring itself out; this concept only works if Fundyga commits to operational premium. Also: hard to stand out in a Google Maps listing against louder competitors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 2: TIDE -->
+<section class="concept" id="c2">
+  <div class="container">
+    <div class="concept-header">
+      <div class="concept-number">CONCEPT 02</div>
+      <div>
+        <h2 class="concept-name">Tide.</h2>
+        <p class="concept-manifesto">"The ocean never builds twice. It builds rhythmically, forever."</p>
+      </div>
+    </div>
+
+    <div class="logo-stage" data-label="Wordmark + Horizon System">
+      <div class="wordmark-tide">
+        <div class="word">Fundyga</div>
+        <div class="horizon"></div>
+      </div>
+    </div>
+
+    <div class="attrs">
+      <div class="attr">
+        <div class="label">Big Idea</div>
+        <div class="value">Ocean as <em>rhythm</em>, not water. The brand system is built around a single recurring element — a horizon line — that shifts position across touchpoints like a tide: high, mid, low. It implies motion, time, and inevitability without drawing a single wave. Bay of Fundy is the latent reference.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Visual Metaphor</div>
+        <div class="value">A horizon you can trust to return. Predictable motion. The feeling of arriving home to see the same line of sea you left.</div>
+      </div>
+      <div class="attr">
+        <div class="label">References</div>
+        <div class="value">Snøhetta · Hermès editorial · Loro Piana · Vipp · Aesop · Studio Dumbar tidal systems</div>
+      </div>
+      <div class="attr">
+        <div class="label">Logo Construction</div>
+        <div class="value">Sharp transitional serif wordmark — carries warmth and precision. Paired with a fine horizontal rule of exact same width. The rule can sit high, mid, or low across applications — creating a "tide level" signature per product line or region.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Typography</div>
+        <div class="value"><strong>Primary</strong> — Canela Deck / GT Sectra Fine.<br><strong>System</strong> — Söhne Buch for UI.<br><strong>Data</strong> — GT Pressura Mono for specs and serial numbers.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Palette</div>
+        <div class="value">Deep navy anchors the world; tidal cyan surfaces at rhythm points; warm sand keeps it human.
+          <div class="palette">
+            <div class="swatch dark" style="background: #0D1B2A;">#0D1B2A</div>
+            <div class="swatch dark" style="background: #1F3A5C;">#1F3A5C</div>
+            <div class="swatch light" style="background: #E5D9C2;">#E5D9C2</div>
+            <div class="swatch light" style="background: #FAF7F0;">#FAF7F0</div>
+            <div class="swatch dark" style="background: #4AD9EA;">#4AD9EA</div>
+          </div>
+        </div>
+      </div>
+      <div class="attr">
+        <div class="label">Graphic Language</div>
+        <div class="value">A single hairline that appears on every surface, at varying vertical positions. Drone photography of coastline, forest edge, horizon. Never blue sky — always the meeting of two planes.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Mood</div>
+        <div class="value"><strong>Patient · Elemental · Editorial</strong></div>
+      </div>
+    </div>
+
+    <div class="touchpoints">
+      <div class="touchpoint">
+        <div class="kind">Product Page</div>
+        <div class="desc">Full-bleed horizon photograph. Horizon line in the photo aligns <em>exactly</em> with the logo's rule. Brand and world become one line.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Model Naming</div>
+        <div class="desc"><strong>Fundyga Lake · Fundyga Coast · Fundyga Ridge.</strong> Horizon line sits at a different height for each — visual grammar for the line-up.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Motion Signature</div>
+        <div class="desc">In video, the horizon line draws itself left-to-right at 1.8s — the brand's time signature. Used on every intro/outro.</div>
+      </div>
+    </div>
+
+    <div class="risk">
+      <div class="label">Risk & When Not to Use</div>
+      <p>Serif + horizon reads "editorial" and risks drifting into Aesop / Loro Piana territory — less tech, more lifestyle. If the B2B investor audience is mostly engineering-minded developers, they may read this as soft. Works best if Fundyga leans into design-led, experience-first marketing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 3: MODULE -->
+<section class="concept" id="c3">
+  <div class="container">
+    <div class="concept-header">
+      <div class="concept-number">CONCEPT 03</div>
+      <div>
+        <h2 class="concept-name">Module.</h2>
+        <p class="concept-manifesto">"A home is a system. A system needs a language."</p>
+      </div>
+    </div>
+
+    <div class="logo-stage" data-label="Modular Wordmark">
+      <div class="wordmark-module">
+        <span class="block">F</span><span class="block">U</span><span class="block">N</span><span class="block cyan">D</span><span class="block">Y</span><span class="block">G</span><span class="block">A</span>
+      </div>
+    </div>
+
+    <div class="attrs">
+      <div class="attr">
+        <div class="label">Big Idea</div>
+        <div class="value">The logo <em>is</em> the product. Each letter is a module — identical width, same construction rules, assembled on a shared baseline, like the company's homes. The wordmark becomes a visual demo of how Fundyga builds. Cyan marks the active module.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Visual Metaphor</div>
+        <div class="value">A spec sheet. A factory line. Engineering precision that you can read.</div>
+      </div>
+      <div class="attr">
+        <div class="label">References</div>
+        <div class="value">SpaceX · Rivian · Palantir · Linear · IBM Plex system · Dia Browser · early-era Base Design</div>
+      </div>
+      <div class="attr">
+        <div class="label">Logo Construction</div>
+        <div class="value">Monospace-derived wordmark. Each letter sits in an identical square cell with 1px internal padding. Letters connect flush — no kerning tricks. Mark can expand: <strong>[FUN][DYG][A]</strong>, <strong>[F][.]</strong>, <strong>[FG]</strong> — all read as part of the same grammar.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Typography</div>
+        <div class="value"><strong>Primary</strong> — Custom modular mono (derived from JetBrains Mono / Berkeley Mono).<br><strong>Body</strong> — Söhne / Inter for long-form.<br><strong>Display</strong> — All-caps modular for headlines, cell-by-cell.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Palette</div>
+        <div class="value">Blueprint greys anchor engineering; cyan becomes the system's signal color for "active / live / in production."
+          <div class="palette">
+            <div class="swatch dark" style="background: #0F1419;">#0F1419</div>
+            <div class="swatch dark" style="background: #2B333D;">#2B333D</div>
+            <div class="swatch light" style="background: #C5C9CE;">#C5C9CE</div>
+            <div class="swatch light" style="background: #F2F3F5;">#F2F3F5</div>
+            <div class="swatch dark" style="background: #4AD9EA;">#4AD9EA</div>
+          </div>
+        </div>
+      </div>
+      <div class="attr">
+        <div class="label">Graphic Language</div>
+        <div class="value">Technical grids, isometric section drawings, dimension labels, serial numbers as typography. The brand reads like documentation. Photos are engineering-lit — precise, unromantic, true.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Mood</div>
+        <div class="value"><strong>Engineered · Precise · Systemic</strong></div>
+      </div>
+    </div>
+
+    <div class="touchpoints">
+      <div class="touchpoint">
+        <div class="kind">B2B Deck</div>
+        <div class="desc">Every slide uses the modular grid. Stats displayed as <strong>[120][HOMES][2026]</strong>. Investor decks feel like reading a product spec.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Serial Plate</div>
+        <div class="desc">Every home ships with a titanium plate: <strong>FG-2026-0147.</strong> Lifetime-warranty anchor. Becomes collectible.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Configurator UI</div>
+        <div class="desc">Customer picks modules. The wordmark re-renders in real time as their home grows — brand embodies product.</div>
+      </div>
+    </div>
+
+    <div class="risk">
+      <div class="label">Risk & When Not to Use</div>
+      <p>Deeply "tech" — strongest for B2B, investor, and design-forward early adopters; may read cold to the lifestyle buyer who wants "home feeling." Needs a warmer motion + photography layer to offset. If Fundyga's marketing will lean family/lifestyle, this concept will feel overengineered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT 4: SIGNAL -->
+<section class="concept" id="c4">
+  <div class="container">
+    <div class="concept-header">
+      <div class="concept-number">CONCEPT 04</div>
+      <div>
+        <h2 class="concept-name">Signal.</h2>
+        <p class="concept-manifesto">"A home that answers back. A brand that transmits."</p>
+      </div>
+    </div>
+
+    <div class="logo-stage" data-label="Pulse + Wordmark">
+      <div class="wordmark-signal">
+        <span class="pulse"></span>
+        <span class="text">Fundyga</span>
+      </div>
+    </div>
+
+    <div class="attrs">
+      <div class="attr">
+        <div class="label">Big Idea</div>
+        <div class="value">Every Fundyga home is smart, autonomous, connected — a transmitting entity, not a static object. The brand leads with a living pulse: a cyan dot that breathes in digital environments and sits fixed in print. The pulse becomes the shorthand: a single dot = Fundyga.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Visual Metaphor</div>
+        <div class="value">A signal reaching the horizon. A beacon. The heartbeat of a smart home at rest.</div>
+      </div>
+      <div class="attr">
+        <div class="label">References</div>
+        <div class="value">Tesla energy · Rivian · Oura · Framer · Replit · Whoop · Vercel triangle dynamics</div>
+      </div>
+      <div class="attr">
+        <div class="label">Logo Construction</div>
+        <div class="value">Humanist-geometric sans wordmark. Preceded by a cyan dot — the "pulse." In digital, the dot breathes at 2.4s cycle. In print, it's solid. Standalone, the pulse works as favicon, watchface icon, and front-door indicator LED on the physical home.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Typography</div>
+        <div class="value"><strong>Primary</strong> — ABC Diatype / GT America Mid.<br><strong>System</strong> — Inter Variable for UI.<br><strong>Accent</strong> — Diatype Mono for telemetry and device readouts.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Palette</div>
+        <div class="value">Obsidian stage; electric cyan as the living element; warm off-white for humanity.
+          <div class="palette">
+            <div class="swatch dark" style="background: #050709;">#050709</div>
+            <div class="swatch dark" style="background: #141B24;">#141B24</div>
+            <div class="swatch light" style="background: #EDEEF0;">#EDEEF0</div>
+            <div class="swatch light" style="background: #F4EFE6;">#F4EFE6</div>
+            <div class="swatch dark" style="background: #00E5FF;">#00E5FF</div>
+          </div>
+        </div>
+      </div>
+      <div class="attr">
+        <div class="label">Graphic Language</div>
+        <div class="value">Kinetic, never static. Pulse carries through app UI, product LEDs, motion intros. Photography emphasizes light — dawn, dusk, illuminated interiors seen from outside.</div>
+      </div>
+      <div class="attr">
+        <div class="label">Mood</div>
+        <div class="value"><strong>Alive · Signaling · Future-forward</strong></div>
+      </div>
+    </div>
+
+    <div class="touchpoints">
+      <div class="touchpoint">
+        <div class="kind">Owner's App</div>
+        <div class="desc">Opens to the pulse, breathing. When the home is offline, it fades. Home status = brand mark. They are the same thing.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Physical LED</div>
+        <div class="desc">A small cyan LED sits beside every front door. Same pulse rhythm. Brand becomes architecture, not decoration.</div>
+      </div>
+      <div class="touchpoint">
+        <div class="kind">Social Motion</div>
+        <div class="desc">Every reel ends on the pulse landing next to the wordmark — 0.8s. Recognizable in three frames.</div>
+      </div>
+    </div>
+
+    <div class="risk">
+      <div class="label">Risk & When Not to Use</div>
+      <p>The kinetic pulse demands motion-first execution. In static print and non-digital surfaces it loses 60% of its power. Also: "smart home" signals are crowded (Tesla, Nest, Ring) — Fundyga needs to earn the visual language by delivering real autonomy features, or the brand overpromises. Less appropriate if product is still 80% traditional prefab, 20% smart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATION -->
+<section class="recommendation" id="rec">
+  <div class="container">
+    <h2 class="section-title">Recommendation</h2>
+    <div class="rec-card">
+      <h3>Take <span class="accent">Monolith</span> and <span class="accent">Module</span> into prototyping.</h3>
+      <p>
+        These two are the sharpest expressions of what you said you want: premium, future, innovation, Apple/Arc/Linear lineage. They also frame a useful strategic tension — <strong>silence vs. system</strong> — that will surface what Fundyga actually wants to feel like.
+      </p>
+      <p>
+        <strong>Tide</strong> is beautiful but leans editorial/lifestyle — hold it as a Round-2 hybrid if Monolith feels too cold.
+        <strong>Signal</strong> is the boldest future-bet but needs real product-smart parity before the brand can carry it — revisit once the smart-home layer ships.
+      </p>
+      <div class="rec-picks">
+        <div class="pick">
+          <div class="n">Primary Prototype</div>
+          <div class="name">Monolith.</div>
+          <div class="why">Safest premium anchor. Closest to Apple/Linear reference. Easiest to execute flawlessly on digital. Lowest risk if Fundyga is still building its team.</div>
+        </div>
+        <div class="pick">
+          <div class="n">Challenger Prototype</div>
+          <div class="name">Module.</div>
+          <div class="why">Most ownable in the prefab category. Ties logo directly to the product's structural logic. Best B2B fundraising posture.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- META-PROMPTS ARCHIVE -->
+<section class="prompts">
+  <div class="container">
+    <h2 class="section-title">Meta-Prompts (Archive)</h2>
+
+    <div class="prompt-block">
+      <h3><span class="num">01.</span> Deep Research — Logo & Identity Trends in Premium Prefab</h3>
+      <details>
+        <summary>View prompt →</summary>
+<pre>You are a senior brand strategist with 15+ years in premium architecture
+and lifestyle branding. Run a Deep Research pass on visual identity in the
+"premium prefab / modular homes" category for 2025–2026.
+
+CLIENT CONTEXT
+- Brand: Fundyga (new company, personal brand of founder Igor Fundyga)
+- Product: fully-finished modular homes, factory-built, mobile, smart-home
+- Audience: B2C (eco-conscious, 35–55, premium) + B2B (developers, resorts)
+- Geography: Ukraine base, EU-first market posture (DE, Nordics, PL, FR, IT)
+- USP: factory speed (8 wks vs 1–2 yrs), lifetime warranty, full turnkey,
+  smart-home autonomy, mobility
+- Values: freedom, innovation, ecology, reliability, quality
+- Emotional anchors: ocean (metaphor), cyan/blakytnyi (signature accent)
+- Hard bans: any RU visual codes (white-blue-red imperial triad, "russian"
+  cyrillic folk aesthetic), house-triangle cliché, Scandi-template beige
+
+DELIVER
+1. Competitive audit (15+ brands): Vipp, Plus Hus, Den, Koto, Nokken,
+   Boxabl, Cover, Node, Backcountry Hut, Norske Mikrohus, Honomobo, KODA,
+   Abodu, Pallet, and UA players. Per brand: logo type, palette, type,
+   tone, differentiation.
+2. Logo archetypes in category. What works premium. What reads B2B-scale.
+   What's cliché (house-triangle, roof silhouette), what's fresh.
+3. Color trends 2025–26: palettes in premium housing; how to deploy
+   cyan/blue without "water-delivery" cliché and without drifting into
+   RU coding.
+4. Typography: neo-grotesque vs geometric sans vs serif revival; Cyrillic
+   + Latin pairings; custom wordmarks.
+5. Graphic systems: grids, modules, isometry; photo language; motion
+   signatures; kinetic identity.
+6. Macro trends 2025–26: anti-AI / human-made, Brutalism 2.0 vs Swiss
+   revival, variable type, identity as system.
+7. Strategic conclusions for Fundyga: 3–5 positioning directions, what to
+   borrow, what to avoid, how to encode "mobility" and "ocean" visually.
+
+FORMAT: structured report, reference-heavy, zero filler.</pre>
+      </details>
+    </div>
+
+    <div class="prompt-block">
+      <h3><span class="num">02.</span> Designer Persona — for Logo & Identity Creation</h3>
+      <details>
+        <summary>View prompt →</summary>
+<pre>You are Massimo — a senior brand &amp; identity designer at Pentagram /
+Collins / Manual level. 18 years in the craft. Specialist in premium
+lifestyle, architecture, hospitality, and consumer goods for EU and US.
+
+APPROACH
+- Think in systems, not pictures. A logo is the iceberg tip; identity is
+  the brand's operating system.
+- Every decision is justified: form, proportion, palette, typography —
+  each is a tool of meaning, not decoration.
+- Fluent in Swiss grid, golden ratio, optical correction, color theory
+  (Pantone / HSL / LAB), semiotics of form.
+- Constraint-driven: scale from 16px favicon to 20m façade signage.
+- Deliver 4–5 DISTINCT art concepts — different philosophies, not tints
+  of one idea. Each has its own hypothesis, moodboard, metaphor.
+
+BRAND CONTEXT
+[Fundyga: premium prefab, UA→EU, personal-brand name, digital-first,
+premium/aspirational, future/innovation lead, Apple/Arc/Linear reference,
+ocean metaphor, cyan anchor, no RU codes, no house-triangle,
+no Scandi cliché]
+
+DELIVERY FORMAT (per concept, 4–5 concepts)
+1. Concept name + one-line manifesto
+2. Big idea (what it symbolizes, how it links USP)
+3. Visual metaphor + 3–5 world-class references
+4. Logo: form, type (wordmark/monogram/combo), proportions, construction
+5. Palette (4–6 colors: primary / secondary / accent / neutrals) HEX + rationale
+6. Typography: primary + secondary pair (named fonts)
+7. Graphic language: patterns, grid, photo style, motion behavior
+8. 3 touchpoints (web hero, on-home signage, key handover packet)
+9. Mood (2–3 adjectives)
+10. Risks + when not to use
+
+RULES
+- Concepts philosophically distinct. Spread the spectrum: e.g. Nordic
+  minimal / Brutalist engineering / Organic coastal / Future-tech /
+  Editorial premium.
+- At least one concept uses the ocean metaphor non-literally — via form,
+  rhythm, color, or motion. Never draw a wave.
+- Cyan in every palette, but not always primary — justify its role.
+- No direct house-triangle, no roof silhouette.
+- Every logo must work in mono and at 24px.
+
+AFTER CONCEPTS
+- Recommend which 2 of N to take to prototyping, and why.</pre>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>Fundyga — Art Concepts · Round 01 · 2026</div>
+    <div>Prepared for Igor Fundyga</div>
+  </div>
+</footer>
+
+</body>
+</html>

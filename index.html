@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundyga — Brand Identity Sprint</title>
+<style>
+  :root {
+    --ink: #0a0e14;
+    --ink-2: #10151d;
+    --stone: #1a212b;
+    --line: #2a3441;
+    --text: #e8ecf1;
+    --text-2: #8a96a8;
+    --text-3: #5a6578;
+    --cyan: #4ad9ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: -apple-system, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 720px) { .container { padding: 0 24px; } }
+
+  header { padding: 80px 0 64px; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  h1 {
+    font-size: clamp(44px, 6vw, 88px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--cyan); }
+  .lede {
+    font-size: clamp(16px, 1.4vw, 20px);
+    color: var(--text-2);
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-row .l { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px; }
+  .meta-row .v { font-size: 14px; font-weight: 500; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .primary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 720px) { .primary-grid { grid-template-columns: 1fr; } }
+
+  a.card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  a.card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  a.card .num { font-size: 10px; letter-spacing: 0.2em; color: var(--cyan); }
+  a.card h3 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 14px 0 10px;
+  }
+  a.card p { font-size: 14px; color: var(--text-2); line-height: 1.55; margin-bottom: 18px; }
+  a.card .cta { font-size: 13px; color: var(--cyan); letter-spacing: 0.02em; }
+  a.card .cta::after { content: " →"; }
+
+  .docs { display: grid; gap: 10px; }
+  a.doc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s;
+  }
+  a.doc:hover { border-color: var(--cyan); }
+  a.doc .t { font-size: 15px; font-weight: 500; }
+  a.doc .d { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  a.doc .right { font-size: 12px; color: var(--cyan); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  footer { padding: 48px 0; color: var(--text-3); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="kicker">Brand Identity Sprint · Round 01</div>
+    <h1><span class="accent">Fundyga.</span><br>Premium prefab.<br>From brief to concepts.</h1>
+    <p class="lede">Повна документація спринту: від дослідження конкурента й брифу — до чотирьох арт-концепцій, рекомендації у прототип та промтів для генерації логотипа в Nano Banana Pro.</p>
+    <div class="meta-row">
+      <div><div class="l">Клієнт</div><div class="v">Ігор Фундига</div></div>
+      <div><div class="l">Ніша</div><div class="v">Premium Prefab / Modular Homes</div></div>
+      <div><div class="l">Ринок</div><div class="v">Україна → ЄС</div></div>
+      <div><div class="l">Естетичний North Star</div><div class="v">Apple · Arc · Linear</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Основні документи</h2>
+    <div class="primary-grid">
+      <a class="card" href="01-art-concepts.html">
+        <div class="num">01</div>
+        <h3>Art Concepts</h3>
+        <p>Чотири філософськи різні концепції логотипа й фірмового стилю: Monolith, Tide, Module, Signal. Палітри, типографіка, настрій, ризики, точки застосування.</p>
+        <div class="cta">Відкрити повну версію</div>
+      </a>
+      <a class="card" href="02-workshop-deck.html">
+        <div class="num">02</div>
+        <h3>Workshop Deck</h3>
+        <p>Слайдова презентація методу: як AI пройшов шлях від сайту конкурента до чотирьох концепцій за один спринт. Навігація стрілками ← →, F — повноекранний режим.</p>
+        <div class="cta">Відкрити презентацію</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Додатково: бриф та промти</h2>
+    <div class="docs">
+      <a class="doc" href="brief.md">
+        <div>
+          <div class="t">Бренд-бриф</div>
+          <div class="d">Позиціонування, аудиторія, стоп-лист, якорі, референси.</div>
+        </div>
+        <div class="right">MD →</div>
+      </a>
+      <a class="doc" href="prompts/01-deep-research.md">
+        <div>
+          <div class="t">Meta-prompt · Deep Research</div>
+          <div class="d">Запит для стратегічного дослідження ніші premium prefab 2025–26.</div>
+        </div>
+        <div class="right">MD →</div>
+      </a>
+      <a class="doc" href="prompts/02-designer-persona.md">
+        <div>
+          <div class="t">Meta-prompt · Designer Persona</div>
+          <div class="d">Персона senior brand designer рівня Pentagram для генерації концепцій.</div>
+        </div>
+        <div class="right">MD →</div>
+      </a>
+      <a class="doc" href="prompts/03-nano-banana-module.md">
+        <div>
+          <div class="t">Nano Banana Pro · Module</div>
+          <div class="d">Три готові промти (Safe / Bold / Experimental) для рендеру обраної концепції.</div>
+        </div>
+        <div class="right">MD →</div>
+      </a>
+      <a class="doc" href="recommendation.md">
+        <div>
+          <div class="t">Рекомендація у прототип</div>
+          <div class="d">Чому Module — чемпіон, які концепції йдуть у Round 02 і чому.</div>
+        </div>
+        <div class="right">MD →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Fundyga · Brand Identity Sprint · Round 01 · 2026
+  </div>
+</footer>
+
+</body>
+</html>
